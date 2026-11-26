@@ -4,11 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232C4A8A'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='800' text-anchor='middle' fill='%23F0EEE9'%3EJ%3C/text%3E%3C/svg%3E" />
-  <title>Jack Revenue — .NET & Cloud Developer</title>
-  <meta name="description" content="Jack Revenue — .NET and Azure cloud developer based in Gothenburg, Sweden. Building scalable web applications and cloud-native solutions." />
+  <title>Jack Revenue — Junior .NET &amp; Azure backend developer</title>
+  <meta name="description" content="Jack Revenue — Junior .NET and Azure backend developer in Gothenburg. Looking for LIA 2, weeks 4–23 2027. CI/CD, Bicep and monitoring, with eight years in IT support." />
+  <link rel="canonical" href="https://jackbigmac.tech/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Jack Revenue — .NET & Cloud Developer" />
-  <meta property="og:description" content=".NET and Azure cloud developer based in Gothenburg, Sweden." />
+  <meta property="og:title" content="Jack Revenue — Junior .NET &amp; Azure backend developer" />
+  <meta property="og:description" content="Looking for LIA 2, weeks 4–23 2027, in Gothenburg. .NET, Azure, CI/CD and Bicep — with eight years in IT support." />
+  <meta property="og:url" content="https://jackbigmac.tech/" />
+  <meta property="og:image" content="https://jackbigmac.tech/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jack Revenue — Junior .NET &amp; Azure backend developer" />
+  <meta name="twitter:description" content="Looking for LIA 2, weeks 4–23 2027, in Gothenburg." />
+  <meta name="twitter:image" content="https://jackbigmac.tech/og.png" />
+  <meta name="theme-color" content="#F0EEE9" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -22,7 +34,7 @@
       --border:    rgba(0,0,0,0.09);
       --hairline:  rgba(0,0,0,0.05);
       --text:      #1C1A17;
-      --muted:     #7A766F;
+      --muted:     #58554F;
       --accent:    #2C4A8A;
       --accent2:   #5B4A7A;
       --green:     #2E6B4E;
@@ -33,7 +45,7 @@
 
     /* ── Reset ───────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 56px; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -131,6 +143,33 @@
     }
     .nav-cta:hover { background: var(--text); color: var(--bg); }
 
+    .nav-logo { cursor: pointer; }
+    .nav-end { display: flex; align-items: center; gap: 10px; }
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1.5px solid var(--text);
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle-bar {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text);
+      transition: transform .16s, opacity .16s;
+    }
+    nav.is-open .nav-toggle-bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    nav.is-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
+    nav.is-open .nav-toggle-bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
     /* ── Container ───────────────────────────────────────────── */
     .container {
       max-width: 1200px;
@@ -181,9 +220,9 @@
 
     h1 {
       font-family: var(--font-head);
-      font-size: clamp(48px, 6vw, 80px);
+      font-size: clamp(36px, 5.2vw, 64px);
       font-weight: 800;
-      line-height: .98;
+      line-height: 1.05;
       letter-spacing: -.04em;
       color: var(--text);
       animation: fadeUp .7s .2s cubic-bezier(0.16,1,0.3,1) both;
@@ -199,7 +238,7 @@
     .hero-sub {
       font-size: 16px;
       color: var(--muted);
-      max-width: 420px;
+      max-width: 560px;
       line-height: 1.8;
       animation: fadeUp .7s .3s cubic-bezier(0.16,1,0.3,1) both;
     }
@@ -668,9 +707,32 @@
       .contact-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      nav { top: 12px; }
-      nav { padding: 0 20px; }
-      .nav-links { display: none; }
+
+      .nav-toggle { display: flex; }
+      nav { top: 0; padding: 0 20px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(240,238,233,.98);
+        border-bottom: 1px solid var(--hairline);
+        box-shadow: 0 8px 24px rgba(0,0,0,.06);
+      }
+      nav.is-open .nav-links { display: flex; }
+      .nav-links a {
+        height: 48px;
+        width: 100%;
+        padding: 0 20px;
+        border-right: 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .nav-links a:first-child { border-left: 0; }
+
       footer { flex-direction: column; gap: 16px; text-align: center; }
     }
   </style>
@@ -681,13 +743,20 @@
 
   <!-- ── NAV ─────────────────────────────────────────────────── -->
   <nav>
-    <span class="nav-logo">Jack Revenue</span>
-    <div class="nav-links">
+    <a href="index.html" class="nav-logo">Jack Revenue</a>
+    <div class="nav-links" id="nav-menu">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="about.html">CV</a>
     </div>
-    <a href="#contact" class="nav-cta">Contact</a>
+    <div class="nav-end">
+    <button type="button" class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
   </nav>
 
   <!-- ── HERO ────────────────────────────────────────────────── -->
@@ -699,28 +768,27 @@
     <div class="hero-left">
       <div class="hero-tag">
         <span class="dot"></span>
-        LIA at Företagsvärlden · Open to roles from summer 2027
+        Söker LIA 2 · v. 4–23 2027 · Göteborg
       </div>
 
       <h1>
-        Building<br/>
-        <em>cloud-native</em><br/>
-        software
+        Junior<br/>
+        <em>.NET &amp; Azure</em><br/>
+        backend developer
       </h1>
 
       <p class="hero-sub">
-        .NET &amp; Azure developer in training, based in Gothenburg. Building with
-        C#, ASP.NET Core and SQL, backed by 6+ years in IT support.
+        Jag bygger .NET-tjänster som tar sig hela vägen till drift. När en Bicep-fil går snabbt att ta fram är det valet, kontrollen och felsökningen som räknas. Åtta år i IT-support (2017–2025).
       </p>
 
       <div class="hero-actions">
-        <a href="#projects" class="btn-primary">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          View Projects
+        <a href="#contact" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Kontakta mig
         </a>
-        <a href="about.html" class="btn-ghost">
+        <a href="Jack_Revenue_CV.pdf" class="btn-ghost">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          View CV
+          CV (PDF)
         </a>
       </div>
     </div>
@@ -779,55 +847,56 @@
       </div>
 
       <div class="projects-grid">
-        <!-- 01 FBEOD -->
+        <!-- 01 LIA at Föreningsvärlden (product name and repo kept off the site on purpose) -->
         <div class="project-card reveal" data-card>
           <div class="proj-info">
-            <p class="proj-num">01 · Featured · Currently building</p>
-            <h3 class="proj-title">FBEOD workout tracker</h3>
+            <p class="proj-num">01 · Pågående LIA</p>
+            <h3 class="proj-title">LIA at Föreningsvärlden — CI/CD and infrastructure as code</h3>
             <p class="proj-desc">
-              An offline Android workout tracker built with Kotlin, Jetpack Compose and Room. It handles
-              double progression, estimates weekly volume per muscle, logs Zone 2 cardio and imports and
-              exports Strong/Hevy CSV. Every push runs the unit tests and builds a preview APK in GitHub Actions.
+              The brief was open, so I started by reviewing and mapping the existing Azure environment (around 13 .NET 9 web apps). I found production-like resources without tags or a naming standard and chose not to touch them. Instead I built a separate, reusable Bicep baseline with Log Analytics, Application Insights and Key Vault (RBAC), plus five Azure DevOps pipeline templates where dev deploys from the dev branch and prod only from main. A colleague and I combined our drafts into a shared version, merged to main on 17 November. Nothing is deployed yet; I validate with az bicep build, lint and what-if.
             </p>
             <div class="proj-tags">
-              <span class="proj-tag">Kotlin</span>
-              <span class="proj-tag">Jetpack Compose</span>
-              <span class="proj-tag">Room</span>
-              <span class="proj-tag">MVVM</span>
-              <span class="proj-tag">GitHub Actions</span>
+              <span class="proj-tag">Bicep</span>
+              <span class="proj-tag">Azure DevOps</span>
+              <span class="proj-tag">CI/CD</span>
+              <span class="proj-tag">Key Vault</span>
+              <span class="proj-tag">Application Insights</span>
             </div>
-            <!-- LINKS: the repo is private for now. Paste a public repo / APK download URL below and uncomment
-            <div class="proj-links">
-              <a href="REPO_URL" class="proj-link" target="_blank" rel="noopener">GitHub</a>
-              <a href="APK_URL" class="proj-link" target="_blank" rel="noopener">Download APK</a>
-            </div>
-            -->
           </div>
           <div class="proj-visual">
             <div class="proj-stat-mini">
-              <div class="proj-stat-val" style="color: var(--accent);">Kotlin</div>
-              <div class="proj-stat-lbl">Android app</div>
+              <div class="proj-stat-val" style="color: var(--accent);">Bicep</div>
+              <div class="proj-stat-lbl">Separate baseline</div>
             </div>
             <div class="proj-stat-mini">
-              <div class="proj-stat-val" style="color: var(--green);">Offline</div>
-              <div class="proj-stat-lbl">No account or cloud</div>
+              <div class="proj-stat-val" style="color: var(--green);">5</div>
+              <div class="proj-stat-lbl">Pipeline templates</div>
             </div>
             <div class="proj-stat-mini">
-              <div class="proj-stat-val">CI</div>
-              <div class="proj-stat-lbl">Tests + preview APK</div>
+              <div class="proj-stat-val">Not deployed</div>
+              <div class="proj-stat-lbl">build, lint, what-if</div>
             </div>
           </div>
         </div>
 
-        <!-- 02 LIA project at Företagsvärlden (product name and repo kept off the site on purpose) -->
+        <!-- 02 FBEOD -->
         <div class="project-card reveal reveal-delay-1" data-card>
-          <p class="proj-num">02 · Current LIA</p>
-          <h3 class="proj-title">LIA project at Företagsvärlden</h3>
-          <p class="proj-desc">A CI/CD pipeline that builds and deploys a .NET 9 web application to Azure App Service, with a workaround for the deployment-slot limitations of the F1 Free plan.</p>
+          <p class="proj-num">02 · Currently building</p>
+          <h3 class="proj-title">FBEOD workout tracker</h3>
+          <p class="proj-desc">
+            An offline Android workout tracker built with Kotlin, Jetpack Compose and Room. It handles
+            double progression, estimates weekly volume per muscle, logs Zone 2 cardio and imports and
+            exports Strong/Hevy CSV. Every push runs the unit tests and builds a preview APK in GitHub Actions.
+          </p>
           <div class="proj-tags">
-            <span class="proj-tag">.NET 9</span>
-            <span class="proj-tag">Azure App Service</span>
-            <span class="proj-tag">CI/CD</span>
+            <span class="proj-tag">Kotlin</span>
+            <span class="proj-tag">Jetpack Compose</span>
+            <span class="proj-tag">Room</span>
+            <span class="proj-tag">MVVM</span>
+            <span class="proj-tag">GitHub Actions</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/JackBigMac/FBEOD-releases" class="proj-link" target="_blank" rel="noopener">Releases (v1.3.0)</a>
           </div>
         </div>
 
@@ -865,12 +934,6 @@
           <!-- LINKS: repo link below; add a demo link here when one exists:
           <a href="DEMO_URL" class="proj-link" target="_blank" rel="noopener">Live Demo</a>
           -->
-          <div class="proj-links">
-            <a href="https://github.com/JackBigMac/kantarelljakten" class="proj-link" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              GitHub
-            </a>
-          </div>
         </div>
 
         <!-- 05 Home server -->
@@ -883,7 +946,7 @@
             </span>
           </div>
           <h3 class="proj-title">Home server</h3>
-          <p class="proj-desc">An old PC repurposed as a Debian 13 server, running self-hosted apps in Docker. Next step: live demos of the projects on this page.</p>
+          <p class="proj-desc">An old PC repurposed as a Debian 13 server, running self-hosted services in Docker. Next step: live demos of the projects on this page.</p>
           <div class="proj-tags">
             <span class="proj-tag">Debian 13</span>
             <span class="proj-tag">Docker</span>
@@ -965,21 +1028,16 @@
         <div class="about-body reveal">
           <div class="section-head" style="margin-bottom:28px;">
             <p class="section-label">// about</p>
-            <h2>Background</h2>
+            <h2>Om mig</h2>
           </div>
           <p class="about-text">
-            Based in <strong>Gothenburg, Sweden</strong>, I'm a .NET and cloud developer in training
-            with a foundation in IT support and system administration. I transitioned into
-            software development because I wanted to build things, not just maintain them.
+            Jag är .NET-utvecklare under utbildning på IT-Högskolan i Göteborg och söker LIA vecka 4–23 2027. Jag arbetar med C# och ASP.NET Core och följer koden hela vägen till drift med CI/CD, Bicep och övervakning.
           </p>
           <p class="about-text">
-            My focus is <strong>ASP.NET Core, Azure cloud services, and database design</strong>.
-            I care about writing clean, maintainable C# and building systems that are
-            straightforward to reason about and scale.
+            Med AI går det snabbt att ta fram en Bicep-fil eller en pipeline. Det som räknas är omdömet: att välja ett upplägg medvetet, märka när något är riskabelt, och felsöka när det går sönder på riktigt. Den vanan kommer från åtta år i IT-support (2017–2025) på Tech Mahindra och Capgemini, där jag lärde upp kollegor och skrev kunskapsartiklar.
           </p>
           <p class="about-text">
-            I'm currently doing my <strong>LIA internship at Företagsvärlden</strong>, and I'm open to
-            developer roles from summer 2027, when I graduate.
+            På LIA:n hos <strong>Föreningsvärlden</strong> granskade och kartlade jag en befintlig Azure-miljö (cirka 13 .NET 9-webbappar) och byggde en separat, återanvändbar Bicep-bas och pipelinemallar. Inget är deployat ännu; jag validerar med az bicep build, lint och what-if.
           </p>
         </div>
 
@@ -992,8 +1050,8 @@
                 </div>
                 <div class="tl-content">
                   <div class="tl-year">2026 — Present</div>
-                  <div class="tl-title">LIA Internship · Företagsvärlden</div>
-                  <div class="tl-desc">CI/CD and deployment of a .NET 9 web application to Azure App Service.</div>
+                  <div class="tl-title">LIA Internship · Föreningsvärlden</div>
+                  <div class="tl-desc">Reviewed and mapped an existing Azure environment and built a separate Bicep baseline and pipeline templates. Nothing is deployed yet.</div>
                 </div>
               </div>
               <div class="tl-item">
@@ -1033,7 +1091,7 @@
             <p class="section-label">// get in touch</p>
             <h2>Let's Work<br/>Together</h2>
             <p class="section-desc" style="margin-top:12px;">
-              Open to .NET and cloud developer roles from summer 2027. Also open to collaborating on projects or just connecting with other developers.
+              Looking for LIA 2, weeks 4–23 2027, in Gothenburg. Also open to junior .NET and Azure roles from graduation in June 2027, and to collaborating with other developers.
             </p>
           </div>
           <div class="contact-links">
@@ -1082,9 +1140,9 @@
 
         <div class="contact-cta-box reveal reveal-delay-1">
           <p class="section-label">// open to opportunities</p>
-          <h3 class="ccb-title">Open to developer roles from summer 2027</h3>
+          <h3 class="ccb-title">Söker LIA 2 · v. 4–23 2027</h3>
           <p class="ccb-desc">
-            I'm doing my LIA at Företagsvärlden and graduate in June 2027. If your team builds with ASP.NET Core, Azure, or
+            I'm doing my LIA at Föreningsvärlden and looking for LIA 2 (weeks 4–23 2027) in Gothenburg. I graduate in June 2027. If your team builds with ASP.NET Core, Azure, or
             similar technologies, I'd love to have a conversation.
           </p>
           <p class="ccb-desc" style="margin-top:4px;">
@@ -1114,6 +1172,30 @@
 
   <script>
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+    (function () {
+      function navEl() { return document.querySelector('nav'); }
+      function btnEl() { return document.querySelector('.nav-toggle'); }
+      function setOpen(open) {
+        var nav = navEl();
+        var btn = btnEl();
+        if (!nav || !btn) return;
+        nav.classList.toggle('is-open', !!open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.nav-toggle');
+        if (btn) {
+          var nav = navEl();
+          setOpen(nav ? !nav.classList.contains('is-open') : true);
+          return;
+        }
+        if (e.target.closest && e.target.closest('#nav-menu a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
     // ── Scroll reveal ──────────────────────────────────────────
     const revealEls = document.querySelectorAll('.reveal');
     revealEls.forEach(el => el.classList.add('hidden'));
@@ -1131,4 +1213,11 @@
     // ── Card spotlight effect ──────────────────────────────────
     document.querySelectorAll('[data-card]').forEach(card => {
       card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClie
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  </script>
+</body>
+</html>

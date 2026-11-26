@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232C4A8A'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='800' text-anchor='middle' fill='%23F0EEE9'%3EJ%3C/text%3E%3C/svg%3E" />
   <title>Jack Revenue — CV</title>
-  <meta name="description" content="CV and background of Jack Revenue — Junior Azure/.NET Developer based in Gothenburg, Sweden." />
+  <meta name="description" content="CV of Jack Revenue — Junior .NET and Azure backend developer in Gothenburg. Looking for LIA 2, weeks 4–23 2027." />
+  <link rel="canonical" href="https://jackbigmac.tech/about.html" />
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Jack Revenue — CV" />
-  <meta property="og:description" content="CV of Jack Revenue — Junior Azure/.NET Developer based in Gothenburg, Sweden." />
+  <meta property="og:description" content="CV of Jack Revenue — Junior .NET and Azure backend developer in Gothenburg." />
+  <meta property="og:url" content="https://jackbigmac.tech/about.html" />
+  <meta property="og:image" content="https://jackbigmac.tech/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jackbigmac.tech/og.png" />
+  <meta name="theme-color" content="#F0EEE9" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -22,7 +31,7 @@
       --border:    rgba(0,0,0,0.09);
       --hairline:  rgba(0,0,0,0.05);
       --text:      #1C1A17;
-      --muted:     #7A766F;
+      --muted:     #58554F;
       --accent:    #2C4A8A;
       --green:     #2E6B4E;
       --font:      'Inter', sans-serif;
@@ -30,7 +39,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 56px; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -40,6 +49,8 @@
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
+    .skip { position: absolute; top: -999px; left: 8px; background: var(--accent); color: #fff; padding: 6px 12px; border-radius: var(--r); font-size: 13px; z-index: 200; }
+    .skip:focus { top: 8px; }
 
     /* ── Noise ───────────────────────────────────────────────── */
     body::before {
@@ -119,6 +130,37 @@
       transition: background .16s, color .16s;
     }
     .nav-cta:hover { background: var(--text); color: var(--bg); }
+
+    .nav-logo { cursor: pointer; }
+    .nav-end { display: flex; align-items: center; gap: 10px; }
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1.5px solid var(--text);
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle-bar {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text);
+      transition: transform .16s, opacity .16s;
+    }
+    nav.is-open .nav-toggle-bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    nav.is-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
+    nav.is-open .nav-toggle-bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .cv-section-label {
+      font-family: inherit;
+    }
 
     /* ── Layout ──────────────────────────────────────────────── */
     .page-wrap {
@@ -410,27 +452,60 @@
     }
     @media (max-width: 600px) {
       .page-wrap { padding: 88px 20px 60px; }
-      nav { padding: 0 20px; }
-      .nav-links { display: none; }
+
+      .nav-toggle { display: flex; }
+      nav { top: 0; padding: 0 20px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(240,238,233,.98);
+        border-bottom: 1px solid var(--hairline);
+        box-shadow: 0 8px 24px rgba(0,0,0,.06);
+      }
+      nav.is-open .nav-links { display: flex; }
+      .nav-links a {
+        height: 48px;
+        width: 100%;
+        padding: 0 20px;
+        border-right: 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .nav-links a:first-child { border-left: 0; }
+
       footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
 
+  <a href="#main" class="skip">Skip to content</a>
+
   <!-- ── NAV ─────────────────────────────────────────────────── -->
   <nav>
     <a href="index.html" class="nav-logo">Jack Revenue</a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-menu">
       <a href="index.html#projects">Projects</a>
       <a href="index.html#skills">Skills</a>
       <a href="about.html" class="active">CV</a>
     </div>
-    <a href="index.html#contact" class="nav-cta">Contact</a>
+    <div class="nav-end">
+    <button type="button" class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+      <a href="index.html#contact" class="nav-cta">Contact</a>
+    </div>
   </nav>
 
   <!-- ── MAIN ─────────────────────────────────────────────────── -->
-  <main>
+  <main id="main">
   <div class="page-wrap">
 
     <!-- Page header -->
@@ -537,27 +612,24 @@
 
         <!-- Summary -->
         <div class="cv-section reveal">
-          <p class="cv-section-label">// profile</p>
+          <h2 class="cv-section-label">// profile</h2>
           <p class="summary-text">
-            Cloud developer in training at <strong>IT-Högskolan</strong> with
-            <strong>6+ years of IT support experience</strong> at Capgemini and Tech Mahindra,
-            from service desk analyst to supporting IT managers across the EMEA region.
-            Brings a strong support foundation — incident handling, EMEA-scale user support,
-            CSAT excellence — into an
-            <strong>Azure and .NET development track</strong>. Hands-on with C#, SQL, Git,
-            GitHub, Visual Studio, and Microsoft 365.
+            .NET developer in training at <strong>IT-Högskolan</strong> in Gothenburg, looking for LIA weeks 4–23 2027 (25 Jan–11 Jun).
+            I build in C# and ASP.NET Core and take the code all the way to production with CI/CD, Bicep and monitoring.
+            In my LIA at <strong>Föreningsvärlden</strong> I reviewed and mapped an existing Azure environment (~13 .NET 9 web apps) and built a separate, reusable Bicep baseline and pipeline templates; nothing is deployed yet, validated with az bicep build and lint.
+            Eight years in IT support (2017–2025) at Tech Mahindra and Capgemini taught me to troubleshoot methodically, document, and train colleagues.
           </p>
         </div>
 
         <!-- Experience -->
         <div class="cv-section reveal">
-          <p class="cv-section-label">// experience</p>
+          <h2 class="cv-section-label">// experience</h2>
           <div class="exp-list">
 
             <div class="exp-item">
               <div class="exp-header">
                 <div>
-                  <div class="exp-company">Företagsvärlden</div>
+                  <div class="exp-company">Föreningsvärlden</div>
                   <div class="exp-meta">
                     <span class="exp-role">LIA Internship · .NET &amp; Azure</span>
                   </div>
@@ -565,8 +637,10 @@
                 <span class="exp-period">2026 — Present</span>
               </div>
               <ul class="exp-points">
-                <li>Building a <strong>CI/CD pipeline</strong> that builds and deploys a .NET 9 web application to <strong>Azure App Service</strong>.</li>
-                <li>Worked around the deployment-slot limitations of the F1 Free plan.</li>
+                <li>Reviewed and mapped an existing Azure environment (~13 .NET 9 web apps). On 8 November I found production-like resources without tags or a naming standard and chose to build a separate environment instead of touching them.</li>
+                <li>Wrote a Bicep baseline with Log Analytics, Application Insights, Key Vault with RBAC, a naming standard and parameter files for dev and prod in swedencentral. ACR and VNet are in the template but off by default.</li>
+                <li>First delivered a CI/CD pipeline in Azure DevOps with dev and prod stages, built from an empty template that my supervisor then built on, then five templates where prod deploys only from main.</li>
+                <li>Together with a colleague we combined our drafts into a shared version, merged to main on 17 November via PR. Nothing is deployed to Azure yet; validated with az bicep build and lint.</li>
               </ul>
             </div>
 
@@ -613,7 +687,7 @@
 
         <!-- Projects -->
         <div class="cv-section reveal">
-          <p class="cv-section-label">// projects</p>
+          <h2 class="cv-section-label">// projects</h2>
           <p class="summary-text">
             Pipelines, tooling and self-hosted apps built alongside my studies. See the
             <a href="index.html#projects" style="color:var(--accent); text-decoration:underline; text-underline-offset:3px;">selected projects</a>
@@ -624,7 +698,7 @@
 
         <!-- Education -->
         <div class="cv-section reveal">
-          <p class="cv-section-label">// education</p>
+          <h2 class="cv-section-label">// education</h2>
           <div class="edu-item">
             <div class="edu-school">IT-Högskolan</div>
             <div class="edu-period">Aug 2025 — Jun 2027 (expected)</div>
@@ -638,7 +712,7 @@
 
         <!-- Certifications -->
         <div class="cv-section reveal">
-          <p class="cv-section-label">// certifications</p>
+          <h2 class="cv-section-label">// certifications</h2>
           <div class="cert-grid">
             <div class="cert-row">
               <div class="cert-icon-wrap">🛡️</div>
@@ -704,6 +778,30 @@
 
   <script>
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+    (function () {
+      function navEl() { return document.querySelector('nav'); }
+      function btnEl() { return document.querySelector('.nav-toggle'); }
+      function setOpen(open) {
+        var nav = navEl();
+        var btn = btnEl();
+        if (!nav || !btn) return;
+        nav.classList.toggle('is-open', !!open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.nav-toggle');
+        if (btn) {
+          var nav = navEl();
+          setOpen(nav ? !nav.classList.contains('is-open') : true);
+          return;
+        }
+        if (e.target.closest && e.target.closest('#nav-menu a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
     // Scroll reveal
     const els = document.querySelectorAll('.reveal');
     els.forEach(el => el.classList.add('hidden'));
